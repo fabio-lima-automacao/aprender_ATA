@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ata de Resultados Finais - Colégio Aprender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PAINEL DE CONTROLE (Ocultado na impressão) -->
+    <div class="no-print admin-panel">
+        <h2>⚙️ Painel de Controle Corporativo</h2>
+        <p>Ajuste as informações abaixo se necessário. A paginação em ordem crescente [Página X de Y] será calculada automaticamente pelo rodapé do sistema ao imprimir ou salvar em PDF.</p>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Ano Letivo:</label>
+                <input type="text" id="cfg-ano" value="2025">
+            </div>
+            <div class="form-group">
+                <label>Série / Turma:</label>
+                <input type="text" id="cfg-turma" value="1ª Série - Turma A (Ensino Fundamental)">
+            </div>
+            <div class="form-group">
+                <label>Data de Encerramento:</label>
+                <input type="text" id="cfg-data" value="30 de dezembro de 2025">
+            </div>
+        </div>
+        <div class="actions">
+            <button onclick="window.print()" class="btn-print">🖨️ Imprimir ou Salvar em PDF Oficial</button>
+        </div>
+    </div>
+
+    <!-- DOCUMENTO DA ATA OFICIAL (Renderizado em padrão folha A4) -->
+    <div class="document-page">
+        
+        <!-- CABEÇALHO INSTITUCIONAL -->
+        <header class="doc-header">
+            <h1>COLÉGIO APRENDER</h1>
+            <h3>CRECHE ESCOLA APRENDER LTDA — INEP: 23285516</h3>
+            <p>Avenida Rui Barbosa, 2697 – Bairro Joaquim Távora — Fortaleza – Ceará</p>
+            <div class="doc-title">ATA DOS RESULTADOS FINAIS</div>
+        </header>
+
+        <!-- TEXTO REGULAMENTAR -->
+        <article class="doc-intro">
+            <p>
+                Aos <span id="txt-data">30 dias do mês de dezembro do ano de 2025</span>, foi concluído o processo de 
+                apuração das notas finais dos alunos da <span id="txt-turma">1ª série, turma A do turno Manhã do curso Ensino Fundamental</span> 
+                deste Estabelecimento de Ensino, com os seguintes resultados regulamentares obtidos pelos discentes no ano letivo de 
+                <span id="txt-ano">2025</span>:
+            </p>
+        </article>
+
+        <!-- TABELA DE RENDIMENTO ESCOLAR -->
+        <table class="ata-table">
+            <thead>
+                <tr>
+                    <th rowspan="2">Nº de Ordem</th>
+                    <th rowspan="2">Nome do Aluno</th>
+                    <th colspan="8">Rendimento Escolar por Disciplina</th>
+                    <th rowspan="2">Situação Final</th>
+                </tr>
+                <tr>
+                    <th>Port.</th>
+                    <th>Mat.</th>
+                    <th>Ciên.</th>
+                    <th>Hist.</th>
+                    <th>Geo.</th>
+                    <th>Ing.</th>
+                    <th>Art.</th>
+                    <th>Ed. Fís.</th>
+                </tr>
+            </thead>
+            <tbody id="dados-alunos">
+                <!-- Injetado dinamicamente via Javascript -->
+            </tbody>
+        </table>
+
+        <!-- BLOCO DE ASSINATURAS REGULAMENTARES -->
+        <section class="signatures-section">
+            <p>Nada mais havendo a tratar, lavrou-se a presente ata que vai assinada pela Direção Pedagógica, Secretária Escolar e demais membros do corpo técnico.</p>
+            <div class="signature-grid">
+                <div class="sig-box">
+                    <div class="line"></div>
+                    <p><strong>Clara Deísa Sousa Oliveira</strong></p>
+                    <p>Diretora Pedagógica - Reg. 240</p>
+                </div>
+                <div class="sig-box">
+                    <div class="line"></div>
+                    <p><strong>Flavianny Sinfronio Antunes</strong></p>
+                    <p>Secretária Escolar - Reg. 6406</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RODAPÉ AUTOMÁTICO COM NUMERAÇÃO DE PÁGINA CRESCENTE -->
+        <footer class="doc-footer">
+            <div class="footer-layout">
+                <span>Documentação Escolar Oficial — Sistema de Secretaria Digital</span>
+                <span class="page-counter"></span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
